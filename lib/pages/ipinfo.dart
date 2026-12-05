@@ -111,6 +111,10 @@ class _IPInfoState extends State<IPInfo> {
           const SizedBox(height: 14),
           ElevatedButton(
             onPressed: isLoading ? null : fetchIpInfo,
+            style: ElevatedButton.styleFrom(
+            backgroundColor: const Color.fromARGB(255, 30, 60, 114),
+            foregroundColor: Colors.white,
+          ),
             child: const Text('Get IP Info'),
           ),
           const SizedBox(height: 16),
