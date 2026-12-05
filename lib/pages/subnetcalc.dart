@@ -12,6 +12,7 @@ class _SubnetCalcState extends State<SubnetCalc> {
   final TextEditingController ipController = TextEditingController();
   final TextEditingController cidrController = TextEditingController(text: '24');
 
+  // vars for output
   String errorMsg = '';
   String networkId = '';
   String subnetMask = '';
@@ -95,11 +96,25 @@ class _SubnetCalcState extends State<SubnetCalc> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          const Text(
+          'Enter an IPv4 address and CIDR prefix (1–32) to calculate its network ID, subnet mask, broadcast address, and usable host count.',
+          style: TextStyle(fontSize: 14, color: Colors.black54),
+          ),
+      const SizedBox(height: 14),
           TextField(
             controller: ipController,
             decoration: const InputDecoration(
               labelText: 'IPv4 Address (e.g. 192.168.1.10)',
               border: OutlineInputBorder(),
+              focusedBorder: OutlineInputBorder(
+              borderSide: BorderSide(
+              color: Color.fromARGB(255, 30, 60, 114), // Your custom ARGB color
+              width: 2.0,
+              ),
+            ),
+              floatingLabelStyle: TextStyle(
+              color: Color.fromARGB(255, 30, 60, 114), // Prevents the label text from turning purple
+            ),
             ),
           ),
           const SizedBox(height: 12),
@@ -109,6 +124,15 @@ class _SubnetCalcState extends State<SubnetCalc> {
             decoration: const InputDecoration(
               labelText: 'CIDR Prefix (1 - 32)',
               border: OutlineInputBorder(),
+              focusedBorder: OutlineInputBorder(
+              borderSide: BorderSide(
+               color: Color.fromARGB(255, 30, 60, 114), // Your custom ARGB color
+              width: 2.0,
+              ),
+            ),
+              floatingLabelStyle: TextStyle(
+              color: Color.fromARGB(255, 30, 60, 114), // Prevents the label text from turning purple
+            ),
             ),
           ),
           const SizedBox(height: 14),

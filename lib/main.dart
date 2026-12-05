@@ -16,8 +16,13 @@ class IPApp extends StatelessWidget {
         length: 2,
         child: Scaffold(
           appBar: AppBar(
-            toolbarHeight: 30,
+            toolbarHeight: 50,
+            backgroundColor: const Color.fromARGB(255, 30, 37, 77),
+            foregroundColor: Colors.white,
             bottom: const TabBar(
+              labelColor: Colors.white,           // Active tab text & icon color
+              unselectedLabelColor: Colors.white70, // Inactive tab text & icon color
+              indicatorColor: Colors.white,   
               tabs: [
                 Tab(text: 'Subnet Calc'),
                 Tab(text: 'IP Info'),
